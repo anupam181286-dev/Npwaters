@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NP Waters | Multi-Portal Doorstep Hydration</title>
+    <meta name="description" content="Get premium 20L Water Jars, Alkaline 1L Bottles, and 200mL cartons delivered straight to your doorstep. NP Waters in Ajmer, Rajasthan offers rapid, high-quality, sanitized water deliveries. Order on-call or online today!">
+    
+    <!-- PWA Settings -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00f2fe">
+    <link rel="apple-touch-icon" href="assets/jar.png">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+
+    <!-- Animated Water Bubbles Background -->
+    <ul class="bg-bubbles">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+    </ul>
+
+    <!-- ==========================================================================
+       SIMULATION CONTROLLER HEADER
+       ========================================================================== -->
+    <div class="simulation-bar">
+        <div class="sim-brand">
+            <i class="bi bi-cpu-fill sim-icon"></i>
+            <span>NP WATERS <span>SIMULATION CENTER</span></span>
+        </div>
+        <div class="sim-tabs">
+            <button class="sim-tab active" id="btn-view-customer" onclick="switchPortalView('customer')">
+                <i class="bi bi-person-fill"></i> 👤 Customer View
+            </button>
+            <button class="sim-tab" id="btn-view-admin" onclick="switchPortalView('admin')">
+                <i class="bi bi-gear-fill"></i> ⚙️ Admin Console
+            </button>
+            <button class="sim-tab" id="btn-view-rider" onclick="switchPortalView('rider')">
+                <i class="bi bi-bicycle"></i> 🚴 Rider App
+            </button>
+        </div>
+        <div class="sim-status">
+            <span class="sim-badge"><i class="bi bi-record-fill text-danger"></i> Local Sync Active</span>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+       VIEW 1: CUSTOMER VIEW (STOREFRONT)
+       ========================================================================== -->
+    <div id="view-customer" class="portal-view active-view">
+        
+        <!-- Navbar -->
+        <header id="main-header">
+            <div class="container navbar">
+                <a href="#" class="logo">
+                    <i class="bi bi-droplet-half logo-icon"></i>
+                    <span class="logo-text">NP <span>WATERS</span></span>
+                </a>
+                
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#" class="nav-link">Home</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#alkaline-detail" class="nav-link">Why Alkaline?</a></li>
+                    <li><a href="#about" class="nav-link">Our Branches</a></li>
+                    <li><a href="#customer-tracker-section" class="nav-link" id="nav-tracker-link" style="display:none; color: var(--primary);">Live Tracker</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <span class="branch-badge" id="active-branch-badge">Ajmer Active</span>
+                    <button class="cart-icon-btn" id="open-cart-btn" aria-label="Open Shopping Cart">
+                        <i class="bi bi-cart3"></i>
+                        <span class="cart-badge" id="cart-count">0</span>
+                    </button>
+                    <button class="menu-toggle" id="menu-toggle-btn" aria-label="Toggle Navigation Menu">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-tagline">
+                        <i class="bi bi-shield-check"></i> 100% Purified & Sanitized Doorstep Delivery
+                    </div>
+                    <h1 class="hero-title">
+                        Purity Delivered To Your <span class="gradient-text">Doorstep.</span>
+                    </h1>
+                    <p class="hero-desc">
+                        Experience rapid, premium on-call delivery of 20 L water jars and special alkaline hydration solutions directly to your home or office in Ajmer, Rajasthan.
+                    </p>
+                    <div class="hero-btns">
+                        <a href="#products" class="btn-primary">
+                            <i class="bi bi-bag-plus"></i> Order Online
+                        </a>
+                        <a href="#alkaline-detail" class="btn-outline">
+                            <i class="bi bi-info-circle"></i> Learn of Alkaline
+                        </a>
+                    </div>
+                    <div class="hero-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-icon"><i class="bi bi-lightning-charge"></i></div>
+                            <div class="highlight-text">
+                                <h4>Fast Delivery</h4>
+                                <p>Under 45 mins in Ajmer</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon"><i class="bi bi-award"></i></div>
+                            <div class="highlight-text">
+                                <h4>Pristine Quality</h4>
+                                <p>Multi-stage filtration</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-visual-wrapper">
+                        <div class="hero-blob"></div>
+                        <img src="assets/hero.png" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1548839130-3fd2e29128fd?auto=format&fit=crop&w=800&q=80';" alt="Crystal Clean Mineral Water Splash" class="hero-img">
+                        <div class="floating-badge-delivery" onclick="openCallPopup()" style="cursor: pointer;">
+                            <div class="badge-icon"><i class="bi bi-telephone-outbound animate-pulse"></i></div>
+                            <div class="badge-text">
+                                <h5>On-Call Delivery</h5>
+                                <p id="hero-phone-display">+91 78208 09988</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Order Tracking Area (Appears once order is placed) -->
+        <section class="tracker-section" id="customer-tracker-section" style="display: none;">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag" style="color: var(--primary);">Real-Time Delivery</span>
+                    <h2 class="section-title">Track Your Hydration Order</h2>
+                    <p class="section-desc">Watch your delivery update live as the NP Waters Ajmer fleet dispatches your water jars.</p>
+                </div>
+                
+                <div class="tracker-card" id="tracker-card-container">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Pure Hydration Products</span>
+                    <h2 class="section-title">Explore Our Premium Range</h2>
+                    <p class="section-desc">From massive daily-use jars to luxury alkaline ionized minerals, we supply the finest quality options for clean, healthy hydration in Ajmer.</p>
+                </div>
+                
+                <div class="products-grid" id="customer-products-grid">
+                    <!-- Dynamically populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Science of Alkaline Section -->
+        <section class="alkaline-section" id="alkaline-detail">
+            <div class="container alkaline-grid">
+                <div class="alkaline-visual">
+                    <div class="alkaline-blur-glow"></div>
+                    <img src="assets/alkaline.png" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1608889175123-8ec330b86f84?auto=format&fit=crop&w=800&q=80';" alt="Alkaline Bottle Details Mockup" class="alkaline-main-img">
+                    <div class="ph-badge-floating">
+                        <h3>8.5+</h3>
+                        <p>pH Level</p>
+                    </div>
+                </div>
+                <div class="alkaline-content">
+                    <span class="section-tag" style="color: var(--alkaline);">Wellness & Longevity</span>
+                    <h2 class="alkaline-title">
+                        The Science of <br><span class="gradient-text-alkaline">Alkaline Hydration</span>
+                    </h2>
+                    <p class="alkaline-subtitle">
+                        Regular water helps quench thirst, but NP Alkaline water transforms your health. By maintaining an optimal pH level above 8.5, our premium 1L bottles assist in neutralizing heavy acidity in the bloodstream caused by stress and diet.
+                    </p>
+                    
+                    <div class="benefits-list">
+                        <div class="benefit-card">
+                            <div class="benefit-icon-wrapper"><i class="bi bi-activity"></i></div>
+                            <h4>Cellular Detox</h4>
+                            <p>Flushes acidic micro-toxins and acts as a powerful active antioxidant.</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon-wrapper"><i class="bi bi-lightning"></i></div>
+                            <h4>Rapid Electrolytes</h4>
+                            <p>Mineral-rich infusion speeds up muscle recovery post workouts.</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon-wrapper"><i class="bi bi-heart-pulse"></i></div>
+                            <h4>Digestive Comfort</h4>
+                            <p>Assists in relieving gastro-acidity, boosting gut enzyme activity.</p>
+                        </div>
+                        <div class="benefit-card">
+                            <div class="benefit-icon-wrapper"><i class="bi bi-capsule"></i></div>
+                            <h4>Immune Boost</h4>
+                            <p>Essential mineral salts aid long-term systemic immune defenses.</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary" style="background: linear-gradient(135deg, var(--alkaline) 0%, #00b4db 100%); box-shadow: 0 10px 20px var(--alkaline-glow);" onclick="addToCartAndOpen('prod-alkaline')">
+                        <i class="bi bi-lightning-charge"></i> Buy Alkaline Bottle Now
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Branches / Locator Section -->
+        <section class="about-section" id="about">
+            <div class="container about-grid">
+                <div class="about-map-panel">
+                    <div class="about-map-decorations"></div>
+                    <div class="map-placeholder">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <h3>NP Waters Headquarters</h3>
+                        <p>Ajmer, Rajasthan, India</p>
+                        <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px;">Select a branch below to check active delivery times</p>
+                    </div>
+                    
+                    <div class="branch-select-row">
+                        <h4 class="branch-select-title">Check Delivery Time</h4>
+                        <div class="custom-select-wrapper">
+                            <select class="custom-select" id="branch-selector" onchange="updateSelectedBranch(this.value)">
+                                <option value="" disabled selected>-- Select an Ajmer Branch --</option>
+                                <option value="Vaishali Nagar">Vaishali Nagar Branch</option>
+                                <option value="Ana Sagar">Ana Sagar Link Rd Branch</option>
+                                <option value="Shastri Nagar">Shastri Nagar Branch</option>
+                                <option value="Ramganj">Ramganj Branch</option>
+                                <option value="Pancholi Vihar">Pancholi Vihar Branch</option>
+                            </select>
+                            <i class="bi bi-chevron-down custom-select-arrow"></i>
+                        </div>
+                        
+                        <div class="branch-delivery-info" id="branch-delivery-info">
+                            <span id="branch-delivery-name" style="font-weight: 700; color: var(--primary);">Vaishali Nagar</span>
+                            <span style="display:flex; align-items:center; gap: 5px;">
+                                <i class="bi bi-clock-history"></i> <strong id="branch-delivery-time" style="color: var(--text-white);">30 mins</strong>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-content">
+                    <span class="about-tag">NP Waters Rajasthan</span>
+                    <h2 class="about-title">Ajmer's Trusted Doorstep Hydration Partner</h2>
+                    <p class="about-desc">
+                        NP Waters is proudly headquartered in the historic city of **Ajmer, Rajasthan**. Catering to thousands of homes, offices, schools, and wedding halls, we maintain high sanitation standards across all our processing branches.
+                    </p>
+                    <p class="about-desc" style="margin-top: -15px; margin-bottom: 35px; color: var(--text-silver);">
+                        Our modern fleet of localized delivery riders ensures that when you place an order with us, the nearest localized branch is immediately dispatched, providing pure water in record times.
+                    </p>
+                    
+                    <h4 class="branch-chips-title">Active Localized Branches</h4>
+                    <div class="branch-chips">
+                        <button class="branch-chip" onclick="selectBranchChip('Vaishali Nagar')">Vaishali Nagar</button>
+                        <button class="branch-chip" onclick="selectBranchChip('Ana Sagar')">Ana Sagar Link Rd</button>
+                        <button class="branch-chip" onclick="selectBranchChip('Shastri Nagar')">Shastri Nagar</button>
+                        <button class="branch-chip" onclick="selectBranchChip('Ramganj')">Ramganj</button>
+                        <button class="branch-chip" onclick="selectBranchChip('Pancholi Vihar')">Pancholi Vihar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Overlay & Drawer -->
+        <div class="cart-overlay" id="cart-overlay" onclick="toggleCart(false)"></div>
+        <div class="cart-drawer" id="cart-drawer">
+            <div class="cart-header">
+                <h3><i class="bi bi-cart-check"></i> Selected Items</h3>
+                <button class="btn-close-cart" onclick="toggleCart(false)" aria-label="Close Shopping Cart">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            
+            <div class="cart-items" id="cart-items">
+                <div class="cart-empty">
+                    <i class="bi bi-cart-x"></i>
+                    <p>Your delivery cart is empty.</p>
+                    <button class="btn-outline" onclick="toggleCart(false)" style="margin-top: 10px;">Browse Products</button>
+                </div>
+            </div>
+            
+            <div class="cart-footer">
+                <div class="cart-summary-row">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal">₹0</span>
+                </div>
+                <div class="cart-summary-row">
+                    <span>Ajmer Doorstep Delivery:</span>
+                    <span style="color: var(--alkaline); font-weight: 600;">FREE</span>
+                </div>
+                <div class="cart-summary-row total">
+                    <span>Estimated Total:</span>
+                    <span class="total-amount" id="cart-total">₹0</span>
+                </div>
+                <button class="btn-primary btn-checkout" id="checkout-btn" onclick="openCheckoutModal()">
+                    Proceed to Doorstep Delivery <i class="bi bi-arrow-right-short"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Checkout Dialog -->
+        <div class="modal-overlay" id="checkout-modal-overlay">
+            <div class="checkout-modal">
+                <div class="modal-header">
+                    <h3><i class="bi bi-truck"></i> Confirm Doorstep Order</h3>
+                    <button class="modal-close-btn" onclick="closeCheckoutModal()"><i class="bi bi-x-lg"></i></button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="wizard-steps">
+                        <div class="wizard-step-line-active" id="wizard-line"></div>
+                        <div class="w-step active" id="w-s-1" onclick="goToStep(1)">
+                            <div class="step-num">1</div>
+                            <span class="step-label">Contacts</span>
+                        </div>
+                        <div class="w-step" id="w-s-2" onclick="goToStep(2)">
+                            <div class="step-num">2</div>
+                            <span class="step-label">Location</span>
+                        </div>
+                        <div class="w-step" id="w-s-3">
+                            <div class="step-num">3</div>
+                            <span class="step-label">Dispatch</span>
+                        </div>
+                    </div>
+
+                    <form id="checkout-form" onsubmit="event.preventDefault();">
+                        <div class="form-section active" id="step-section-1">
+                            <div class="form-group">
+                                <label class="form-label" for="cust-name">Full Name</label>
+                                <input type="text" class="form-input" id="cust-name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="cust-phone">Mobile Phone (WhatsApp enabled)</label>
+                                <input type="tel" class="form-input" id="cust-phone" placeholder="Enter 10 digit number" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="form-group" id="otp-simulation-group" style="display: none; margin-top: 15px;">
+                                <label class="form-label" for="cust-otp">Enter 4-Digit Security OTP (Simulated: 4812) *</label>
+                                <div style="display: flex; gap: 10px;">
+                                    <input type="text" class="form-input" id="cust-otp" maxlength="4" placeholder="••••" style="text-align: center; letter-spacing: 6px; font-weight: 800; flex: 1;">
+                                    <button type="button" class="btn-primary" style="padding: 10px 20px;" onclick="verifyCustomerOTP()">Verify</button>
+                                </div>
+                                <span style="font-size: 11px; color: var(--alkaline); display: block; margin-top: 5px;" id="otp-message"></span>
+                            </div>
+                            <button type="button" id="send-otp-btn" class="btn-outline" style="width: 100%; margin-top: 10px; margin-bottom: 15px; justify-content: center;" onclick="sendCustomerOTP()">
+                                <i class="bi bi-shield-check animate-pulse"></i> Send Verification OTP
+                            </button>
+                            <div class="form-group">
+                                <label class="form-label" for="cust-branch">Select Nearest Ajmer Branch</label>
+                                <div class="custom-select-wrapper">
+                                    <select class="custom-select" id="cust-branch" required>
+                                        <option value="" disabled selected>-- Nearest Branch --</option>
+                                        <option value="Vaishali Nagar">Vaishali Nagar Branch</option>
+                                        <option value="Ana Sagar">Ana Sagar Link Rd Branch</option>
+                                        <option value="Shastri Nagar">Shastri Nagar Branch</option>
+                                        <option value="Ramganj">Ramganj Branch</option>
+                                        <option value="Pancholi Vihar">Pancholi Vihar Branch</option>
+                                    </select>
+                                    <i class="bi bi-chevron-down custom-select-arrow"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section" id="step-section-2">
+                            <div class="form-group">
+                                <label class="form-label" for="cust-address">Doorstep Delivery Address in Ajmer</label>
+                                <input type="text" class="form-input" id="cust-address" placeholder="House/Flat No, Landmark, Locality/Colony" required>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="delivery-schedule">Schedule Option</label>
+                                    <div class="custom-select-wrapper">
+                                        <select class="custom-select" id="delivery-schedule" onchange="toggleScheduleDate(this.value)">
+                                            <option value="immediate">Immediate Delivery (Under 45m)</option>
+                                            <option value="scheduled">Schedule Delivery</option>
+                                        </select>
+                                        <i class="bi bi-chevron-down custom-select-arrow"></i>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="scheduled-date-group" style="display:none;">
+                                    <label class="form-label" for="scheduled-time">Scheduled Date & Time</label>
+                                    <input type="datetime-local" class="form-input" id="scheduled-time">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 15px;">
+                                <label class="form-label" for="payment-method">Payment Method *</label>
+                                <div class="custom-select-wrapper">
+                                    <select class="custom-select" id="payment-method" onchange="togglePaymentFields(this.value)">
+                                        <option value="cod">Doorstep Cash on Delivery (COD)</option>
+                                        <option value="online">Online Instant Payment (Simulated Gateway)</option>
+                                    </select>
+                                    <i class="bi bi-chevron-down custom-select-arrow"></i>
+                                </div>
+                            </div>
+
+                            <div id="online-payment-fields" style="display: none; background: rgba(0, 242, 254, 0.04); border: 1px solid var(--border-glass); padding: 15px; border-radius: 12px; margin-top: 15px;">
+                                <h5 style="color: var(--primary); font-size: 13px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;"><i class="bi bi-credit-card-2-front"></i> Secure Online Payment (Sandbox)</h5>
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <label class="form-label" style="font-size: 11px;" for="pay-card-num">Card Number</label>
+                                    <input type="text" class="form-input" id="pay-card-num" placeholder="4111 2222 3333 4444" style="font-size: 12px; padding: 8px;">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label class="form-label" style="font-size: 11px;" for="pay-card-expiry">Expiry Date</label>
+                                        <input type="text" class="form-input" id="pay-card-expiry" placeholder="MM/YY" style="font-size: 12px; padding: 8px;">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label class="form-label" style="font-size: 11px;" for="pay-card-cvv">CVV</label>
+                                        <input type="password" class="form-input" id="pay-card-cvv" placeholder="•••" maxlength="3" style="font-size: 12px; padding: 8px;">
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px; margin-top: 15px; font-size: 11px; color: var(--text-silver);">
+                                    <i class="bi bi-shield-lock-fill" style="color: var(--alkaline);"></i> 256-Bit Secure SSL Checkout
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section" id="step-section-3">
+                            <h4 class="form-label" style="margin-bottom: 12px; color: var(--primary);">Invoice Review</h4>
+                            <div class="order-review-table">
+                                <div class="review-row header">
+                                    <span>Product Item</span>
+                                    <span>Qty x Price</span>
+                                    <span>Subtotal</span>
+                                </div>
+                                <div id="invoice-review-items">
+                                    <!-- Populated dynamically -->
+                                </div>
+                                <div class="review-row total">
+                                    <span>Grand Total:</span>
+                                    <span></span>
+                                    <span id="invoice-review-grandtotal">₹0</span>
+                                </div>
+                            </div>
+                            
+                            <div class="success-screen" id="success-screen" style="display:none;">
+                                <div class="success-icon-wrapper"><i class="bi bi-check-circle-fill"></i></div>
+                                <h3 class="success-title">Order Submitted!</h3>
+                                <p class="success-desc">Your order is now placed in the NP Waters system. You can view the live progress at the top of the Customer View, or click below to alert dispatch via WhatsApp!</p>
+                                <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+                                    <a href="#" target="_blank" class="btn-whatsapp-order" id="send-whatsapp-link" onclick="handleFormCheckoutComplete()">
+                                        <i class="bi bi-whatsapp"></i> Notify Dispatch Hotline (+91 7820809988)
+                                    </a>
+                                    <button type="button" class="btn-primary" style="background: var(--bg-card); color: var(--primary); border: 1px solid var(--primary);" onclick="handleFormCheckoutComplete()">
+                                        <i class="bi bi-eye"></i> View Live Order Tracker
+                                    </button>
+                                </div>
+                                <div class="order-number" id="simulated-order-id">Order ID: NP-948123-AJM</div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="modal-footer" id="modal-footer">
+                    <button class="btn-outline" id="prev-step-btn" onclick="wizardPrev()" style="visibility: hidden;">
+                        <i class="bi bi-arrow-left"></i> Back
+                    </button>
+                    <button class="btn-primary" id="next-step-btn" onclick="wizardNext()">
+                        Continue <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Showcase Section -->
+        <section class="gallery-section" id="gallery-showcase-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag" style="color: var(--accent);">Media Showcase</span>
+                    <h2 class="section-title">NP Waters In Action</h2>
+                    <p class="section-desc">View highlights of our sanitized processing, premium packaging, and delivery fleet operations in Ajmer, Rajasthan.</p>
+                </div>
+                
+                <div class="gallery-grid" id="customer-gallery-grid">
+                    <!-- Dynamically populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container footer-grid">
+                <div>
+                    <a href="#" class="logo footer-logo">
+                        <i class="bi bi-droplet-half logo-icon"></i>
+                        <span class="logo-text">NP <span>WATERS</span></span>
+                    </a>
+                    <p class="footer-desc">
+                        Delivering pristine standard 20 L water jars and wellness-boosting 1 L Alkaline ionized water straight to households and businesses across Ajmer.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-col-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" class="footer-link">Home</a></li>
+                        <li><a href="#products" class="footer-link">Hydration Range</a></li>
+                        <li><a href="#alkaline-detail" class="footer-link">Why Alkaline?</a></li>
+                        <li><a href="#about" class="footer-link">Ajmer Headquarters</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-col-title">Our Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="#products" class="footer-link">20L Water Jars</a></li>
+                        <li><a href="#products" class="footer-link">1L Alkaline Bottles</a></li>
+                        <li><a href="#products" class="footer-link">200mL Event Cartons</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-col-title">Contact Office</h4>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-geo-alt footer-contact-icon"></i>
+                        <span>Vaishali Nagar Core Branch,<br>Ajmer, Rajasthan - 305001</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-telephone footer-contact-icon"></i>
+                        <span>Hotline: +91 78208 09988<br>Office: +91 145 262XXXX</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="bi bi-envelope footer-contact-icon"></i>
+                        <span>delivery@npwaters.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="container footer-bottom">
+                <p>&copy; 2026 NP Waters. All Rights Reserved. Pure Hydration for Rajasthan.</p>
+                <div class="footer-bottom-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms & Conditions</a>
+                    <a href="#" class="footer-link" onclick="openStaffPortalModal(event)" style="border-left: 1px solid var(--border-glass); padding-left: 15px;"><i class="bi bi-shield-lock-fill text-warning"></i> Staff Access</a>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+
+    <!-- ==========================================================================
+       VIEW 2: ADMIN CONSOLE VIEW
+       ========================================================================== -->
+    <div id="view-admin" class="portal-view">
+        
+        <!-- Admin Login Panel -->
+        <div id="admin-login-panel" class="login-gate-container">
+            <div class="login-gate-card">
+                <div class="login-gate-header">
+                    <i class="bi bi-shield-lock-fill login-gate-icon admin-color"></i>
+                    <h3>Admin Console Gate</h3>
+                    <p>Enter administrative credentials for NP Waters Ajmer HQ</p>
+                </div>
+                <div id="admin-login-error" class="login-error-msg" style="display: none;">
+                    <i class="bi bi-exclamation-octagon"></i> Invalid username or passcode!
+                </div>
+                <div class="form-group" style="width:100%;">
+                    <label class="form-label" for="admin-user">Username</label>
+                    <input type="text" class="form-input" id="admin-user" placeholder="e.g. owner" value="owner">
+                </div>
+                <div class="form-group" style="width:100%; margin-bottom: 20px;">
+                    <label class="form-label" for="admin-pass">Passcode / Hotline Number</label>
+                    <input type="password" class="form-input" id="admin-pass" placeholder="Enter 10-digit hotline number">
+                </div>
+                <button class="btn-primary" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%); box-shadow: 0 10px 20px rgba(255, 183, 3, 0.25); color: #070B19;" onclick="attemptAdminLogin()">
+                    <i class="bi bi-unlock-fill"></i> Unlock Dashboard
+                </button>
+                <div class="login-bypass-hint" onclick="bypassAdminLogin()">
+                    <i class="bi bi-magic"></i> Quick Bypass for Demo
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-layout" id="admin-layout-panel" style="display: none;">
+            
+            <!-- Admin Top bar -->
+            <div class="admin-header">
+                <div class="admin-title-row">
+                    <h2><i class="bi bi-shield-lock-fill text-warning"></i> NP Waters Admin Dispatch Center</h2>
+                    <p>Central Control Panel for Ajmer Water Deliveries & Fleet Management</p>
+                </div>
+                <div class="admin-contact-banner" style="display: flex; align-items: center; gap: 15px;">
+                    <span><i class="bi bi-headset"></i> Order Hotline: <strong>7820809988</strong></span>
+                    <button class="btn-outline" style="padding: 6px 12px; font-size:11px; border-color: rgba(255, 77, 77, 0.4); color: #ff4d4d; border-radius: 6px;" onclick="adminLogout()">
+                        <i class="bi bi-box-arrow-right"></i> Lock Console
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="admin-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(0, 242, 254, 0.1); color: var(--primary);"><i class="bi bi-currency-rupee"></i></div>
+                    <div class="stat-info">
+                        <h4 id="stat-revenue">₹0</h4>
+                        <p>Total Revenue (COD)</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(0, 255, 185, 0.1); color: var(--alkaline);"><i class="bi bi-card-checklist"></i></div>
+                    <div class="stat-info">
+                        <h4 id="stat-orders">0</h4>
+                        <p>Total Orders Compiled</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(157, 78, 221, 0.1); color: var(--accent);"><i class="bi bi-bicycle"></i></div>
+                    <div class="stat-info">
+                        <h4 id="stat-riders-active">3 / 3</h4>
+                        <p>Active Delivery Fleet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Sub-navigation Tabs -->
+            <div class="admin-sub-tabs" style="display: flex; gap: 10px; margin-bottom: 25px; border-bottom: 1px solid var(--border-glass); padding-bottom: 15px; overflow-x: auto; white-space: nowrap;">
+                <button class="sim-tab active" id="admin-tab-btn-orders" onclick="switchAdminTab('orders')"><i class="bi bi-mailbox"></i> Orders Dashboard</button>
+                <button class="sim-tab" id="admin-tab-btn-products" onclick="switchAdminTab('products')"><i class="bi bi-bag-check"></i> Product Catalog</button>
+                <button class="sim-tab" id="admin-tab-btn-riders" onclick="switchAdminTab('riders')"><i class="bi bi-bicycle"></i> Rider Fleet</button>
+                <button class="sim-tab" id="admin-tab-btn-manual" onclick="switchAdminTab('manual')"><i class="bi bi-telephone-plus"></i> Book Call Order</button>
+                <button class="sim-tab" id="admin-tab-btn-showcase" onclick="switchAdminTab('showcase')"><i class="bi bi-images"></i> Media Showcase</button>
+                <button class="sim-tab" id="admin-tab-btn-settings" onclick="switchAdminTab('settings')"><i class="bi bi-gear"></i> Settings</button>
+            </div>
+
+            <!-- Tab 1: Orders Dashboard -->
+            <div class="admin-tab-content active" id="admin-tab-orders">
+                <div class="admin-dashboard-grid">
+                    <!-- Left Panel: Incoming Orders Queue -->
+                    <div class="admin-panel" style="flex: 1.6;">
+                        <div class="panel-header">
+                            <h3><i class="bi bi-mailbox"></i> Incoming Doorstep Orders</h3>
+                            <span class="badge-count" id="admin-pending-count">0 Pending</span>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order Info</th>
+                                        <th>Customer Details</th>
+                                        <th>Items Summary</th>
+                                        <th>Amount</th>
+                                        <th>Allocation Status & Fleet Dispatch</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-orders-table-body">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Fleet Workload Monitor -->
+                    <div class="admin-panel" style="flex: 1;">
+                        <div class="panel-header">
+                            <h3><i class="bi bi-bicycle"></i> Active Rider Fleet Status</h3>
+                            <button class="btn-outline" style="padding: 6px 12px; font-size:12px;" onclick="resetSimulationData()">
+                                <i class="bi bi-arrow-counterclockwise"></i> Reset Sim
+                            </button>
+                        </div>
+                        
+                        <div class="rider-fleet-list" id="admin-riders-list">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Product Catalog -->
+            <div class="admin-tab-content" id="admin-tab-products" style="display: none;">
+                <div class="admin-panel">
+                    <div class="panel-header" style="justify-content: space-between; align-items: center; gap: 15px;">
+                        <h3><i class="bi bi-bag-check"></i> Dynamic Storefront Catalog</h3>
+                        <button class="btn-primary" style="padding: 8px 16px; font-size: 13px;" onclick="toggleAddProductForm(true)">
+                            <i class="bi bi-plus-circle"></i> Add New Product
+                        </button>
+                    </div>
+
+                    <!-- Inline Add/Edit Product Form -->
+                    <div id="product-form-container" style="display: none; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-glass); border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+                        <h4 id="product-form-title" style="margin-bottom: 15px; color: var(--primary);">Add New Hydration Product</h4>
+                        <form id="admin-product-form" onsubmit="handleProductFormSubmit(event)">
+                            <input type="hidden" id="form-product-id">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="form-product-name">Product Name *</label>
+                                    <input type="text" class="form-input" id="form-product-name" required placeholder="e.g. 500mL Carton Pack">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="form-product-size">Size/Description Label *</label>
+                                    <input type="text" class="form-input" id="form-product-size" required placeholder="e.g. 24 Bottles x 500mL">
+                                </div>
+                            </div>
+                            <div class="form-row" style="margin-top: 15px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="form-product-price">Price (INR ₹) *</label>
+                                    <input type="number" class="form-input" id="form-product-price" required min="1" placeholder="e.g. 150">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="form-product-badge">Card Badge Label</label>
+                                    <input type="text" class="form-input" id="form-product-badge" placeholder="e.g. Corporate Standard, Special">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top: 15px;">
+                                <label class="form-label" for="form-product-desc">Product Detailed Description</label>
+                                <textarea class="form-input" id="form-product-desc" rows="3" placeholder="Explain hydration details, purity levels, minerals..."></textarea>
+                            </div>
+                            <div class="form-group" style="margin-top: 15px;">
+                                <label class="form-label" for="form-product-img">Image Asset URL / Upload File</label>
+                                <div style="display: flex; gap: 10px;">
+                                    <input type="text" class="form-input" id="form-product-img" placeholder="e.g. assets/jar.png or base64 data" style="flex: 1;">
+                                    <label class="btn-outline" style="cursor: pointer; padding: 10px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px;">
+                                        <i class="bi bi-upload"></i> Upload
+                                        <input type="file" id="form-product-file" style="display: none;" onchange="handleProductFileUpload(this)">
+                                    </label>
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                                <button type="button" class="btn-outline" onclick="toggleAddProductForm(false)">Cancel</button>
+                                <button type="submit" class="btn-primary">Save Product</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Products Table -->
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Product Details</th>
+                                    <th>Specifications</th>
+                                    <th>Price</th>
+                                    <th>Badge</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Rider Fleet -->
+            <div class="admin-tab-content" id="admin-tab-riders" style="display: none;">
+                <div class="admin-panel">
+                    <div class="panel-header" style="justify-content: space-between; align-items: center; gap: 15px;">
+                        <h3><i class="bi bi-bicycle"></i> Managed Delivery Fleet</h3>
+                        <button class="btn-primary" style="padding: 8px 16px; font-size: 13px;" onclick="toggleAddRiderForm(true)">
+                            <i class="bi bi-person-plus"></i> Add New Rider
+                        </button>
+                    </div>
+
+                    <!-- Add Rider Form -->
+                    <div id="rider-form-container" style="display: none; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-glass); border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+                        <h4 style="margin-bottom: 15px; color: var(--primary);">Generate Rider Profile & Passcode</h4>
+                        <form id="admin-rider-form" onsubmit="handleRiderFormSubmit(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="form-rider-name">Rider Full Name *</label>
+                                    <input type="text" class="form-input" id="form-rider-name" required placeholder="e.g. Ramesh Kumar">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="form-rider-phone">Mobile Phone Number *</label>
+                                    <input type="tel" class="form-input" id="form-rider-phone" required pattern="[0-9]{10}" placeholder="10-digit number">
+                                </div>
+                            </div>
+                            <div class="form-row" style="margin-top: 15px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="form-rider-desc">Rider Description / Assigned Area</label>
+                                    <input type="text" class="form-input" id="form-rider-desc" placeholder="e.g. Vaishali Nagar Sector B Core">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="form-rider-pin">Rider 4-Digit Security Login PIN *</label>
+                                    <input type="password" class="form-input" id="form-rider-pin" required pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 5555">
+                                </div>
+                            </div>
+                            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                                <button type="button" class="btn-outline" onclick="toggleAddRiderForm(false)">Cancel</button>
+                                <button type="submit" class="btn-primary">Register Rider</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Riders Fleet Table -->
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Contact Phone</th>
+                                    <th>Assigned Sector</th>
+                                    <th>Login PIN</th>
+                                    <th>Workload / Active Duty</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-riders-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Book Call Order -->
+            <div class="admin-tab-content" id="admin-tab-manual" style="display: none;">
+                <div class="admin-panel" style="max-width: 650px; margin: 0 auto;">
+                    <div class="panel-header">
+                        <h3><i class="bi bi-telephone-plus"></i> Book Manual Telephone Call Order</h3>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-silver); margin-bottom: 20px;">Use this form when a customer places an order via direct telephone call to Ajmer HQ (+91 7820809988). Manually logged orders route instantly into the live queue.</p>
+                    
+                    <form id="admin-manual-order-form" onsubmit="handleManualOrderSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="manual-cust-name">Customer Name *</label>
+                            <input type="text" class="form-input" id="manual-cust-name" required placeholder="Enter customer full name">
+                        </div>
+                        <div class="form-row" style="margin-top: 15px;">
+                            <div class="form-group">
+                                <label class="form-label" for="manual-cust-phone">Mobile Phone (10-digits) *</label>
+                                <input type="tel" class="form-input" id="manual-cust-phone" required pattern="[0-9]{10}" placeholder="Enter customer contact number">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="manual-cust-branch">Select Nearest Ajmer Branch *</label>
+                                <select class="form-input" id="manual-cust-branch" required>
+                                    <option value="" disabled selected>-- Nearest Branch --</option>
+                                    <option value="Vaishali Nagar">Vaishali Nagar Branch</option>
+                                    <option value="Ana Sagar">Ana Sagar Link Rd Branch</option>
+                                    <option value="Shastri Nagar">Shastri Nagar Branch</option>
+                                    <option value="Ramganj">Ramganj Branch</option>
+                                    <option value="Pancholi Vihar">Pancholi Vihar Branch</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label class="form-label" for="manual-cust-address">Doorstep Delivery Address *</label>
+                            <input type="text" class="form-input" id="manual-cust-address" required placeholder="Doorstep delivery address in Ajmer">
+                        </div>
+                        
+                        <h4 style="margin: 25px 0 10px 0; font-size: 13px; color: var(--primary);">Select Product Items & Quantities</h4>
+                        <div id="manual-products-list" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;">
+                            <!-- Dynamically filled with product items quantity selectors -->
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-glass); border-radius: 8px; padding: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 700; color: var(--text-white);">Total Bill (Doorstep Cash):</span>
+                            <span style="font-size: 20px; font-weight: 800; color: var(--primary);" id="manual-total-amount">₹0</span>
+                        </div>
+
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                            <i class="bi bi-file-earmark-plus"></i> Compile and Log Call Order
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tab 5: Media Showcase -->
+            <div class="admin-tab-content" id="admin-tab-showcase" style="display: none;">
+                <div class="admin-panel">
+                    <div class="panel-header" style="justify-content: space-between; align-items: center; gap: 15px;">
+                        <h3><i class="bi bi-images"></i> Interactive Showcase Gallery</h3>
+                        <button class="btn-primary" style="padding: 8px 16px; font-size: 13px;" onclick="toggleAddShowcaseForm(true)">
+                            <i class="bi bi-plus-square"></i> Add Photo/Video
+                        </button>
+                    </div>
+
+                    <!-- Add Showcase Media Form -->
+                    <div id="showcase-form-container" style="display: none; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-glass); border-radius: 12px; padding: 20px; margin-bottom: 25px;">
+                        <h4 style="margin-bottom: 15px; color: var(--primary);">Publish Media to Storefront</h4>
+                        <form id="admin-showcase-form" onsubmit="handleShowcaseFormSubmit(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" for="form-media-type">Media Type *</label>
+                                    <select class="form-input" id="form-media-type" required>
+                                        <option value="image">Image (jpg, png, webp)</option>
+                                        <option value="video">Youtube Video (Embed URL)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="form-media-caption">Caption Title *</label>
+                                    <input type="text" class="form-input" id="form-media-caption" required placeholder="e.g. Saniting Standard Processing Unit">
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-top: 15px;">
+                                <label class="form-label" for="form-media-url">Media Source Link / URL *</label>
+                                <input type="text" class="form-input" id="form-media-url" required placeholder="e.g. assets/hero.png or Youtube embed URL">
+                            </div>
+                            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                                <button type="button" class="btn-outline" onclick="toggleAddShowcaseForm(false)">Cancel</button>
+                                <button type="submit" class="btn-primary">Add to Storefront</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Existing Showcase items grid -->
+                    <div id="admin-gallery-list" class="gallery-grid" style="margin-top: 20px;">
+                        <!-- Dynamically filled -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 6: Settings -->
+            <div class="admin-tab-content" id="admin-tab-settings" style="display: none;">
+                <div class="admin-panel" style="max-width: 550px; margin: 0 auto;">
+                    <div class="panel-header">
+                        <h3><i class="bi bi-gear"></i> Portal Configuration</h3>
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-silver); margin-bottom: 20px;">Update central customer contacts, support lines, and descriptions displayed on storefront and receipt portals.</p>
+                    
+                    <form id="admin-settings-form" onsubmit="handleSettingsFormSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label" for="settings-phone">Official Call-Now Order Hotline *</label>
+                            <input type="tel" class="form-input" id="settings-phone" required pattern="[0-9]{10}" placeholder="e.g. 7820809988">
+                        </div>
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label class="form-label" for="settings-desc">Hotline Call description text displayed in Call Dialog</label>
+                            <textarea class="form-input" id="settings-desc" rows="4" required placeholder="Explain branch location, product offerings, etc."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 20px;">
+                            <i class="bi bi-save"></i> Save Central Configurations
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================================================
+       VIEW 3: RIDER APP VIEW
+       ========================================================================== -->
+    <div id="view-rider" class="portal-view">
+        <div class="rider-layout">
+            
+            <!-- Smartphone Shell Simulator Frame -->
+            <div class="smartphone-frame">
+                <div class="phone-screen">
+                    
+                    <!-- Phone Notch & Status Bar -->
+                    <div class="phone-notch"></div>
+                    <div class="phone-status-bar">
+                        <span>18:14</span>
+                        <div class="phone-status-icons">
+                            <i class="bi bi-wifi"></i>
+                            <i class="bi bi-reception-4"></i>
+                            <i class="bi bi-battery-full"></i>
+                        </div>
+                    </div>
+                    <!-- Rider Login Screen (Inside smartphone screen) -->
+                    <div id="phone-login-gate" class="phone-login-container">
+                        <div class="phone-lock-avatar">
+                            <i class="bi bi-bicycle" style="color: #25d366;"></i>
+                        </div>
+                        <h3 id="phone-lock-title">Rider Fleet Gate</h3>
+                        <p style="font-size:11px; color: var(--text-muted); text-align:center; margin-bottom: 20px;">NP Waters delivery rider authentication</p>
+                        
+                        <div id="rider-login-error" class="login-error-msg" style="display: none; font-size: 11px; padding: 6px;">
+                            <i class="bi bi-exclamation-octagon"></i> Invalid security PIN!
+                        </div>
+                        
+                        <div class="form-group" style="width: 100%; margin-bottom: 15px;">
+                            <label class="form-label" style="font-size: 11px; text-align: left;" for="rider-login-selector">Select Your Profile</label>
+                            <select id="rider-login-selector" class="phone-select" style="background: rgba(255,255,255,0.05); color: var(--text-white); width: 100%; border: 1px solid var(--border-glass); border-radius: 6px; padding: 6px;">
+                                <option value="rider-1">Rajesh Sharma (Vaishali)</option>
+                                <option value="rider-2">Amit Verma (Ana Sagar)</option>
+                                <option value="rider-3">Suresh Kumar (Ramganj)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" style="width: 100%; margin-bottom: 20px;">
+                            <label class="form-label" style="font-size:11px; text-align:center; display:block;" for="rider-pin-input">Enter 4-Digit PIN</label>
+                            <input type="password" class="form-input phone-pin-input" id="rider-pin-input" placeholder="••••" maxlength="4" style="text-align: center; letter-spacing: 6px; font-size: 18px; padding: 6px; background: rgba(0,0,0,0.25); border: 1px solid var(--border-glass); border-radius: 6px; width: 100%; color: var(--text-white);">
+                        </div>
+                        
+                        <button class="btn-primary" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); box-shadow: 0 6px 15px rgba(37, 211, 102, 0.2); font-size: 12px; padding: 8px 16px; color: #070B19; border: none; border-radius: 6px;" onclick="attemptRiderLogin()">
+                            <i class="bi bi-key-fill"></i> Log In
+                        </button>
+                        
+                        <div class="phone-pin-hint" style="font-size: 10px; color: var(--text-muted); margin-top: 15px; text-align: center;">
+                            <i class="bi bi-info-circle"></i> Hint: PINs are Rajesh (1111), Amit (2222), Suresh (3333)
+                        </div>
+                    </div>
+
+                    <!-- Phone Active Application View wrapper -->
+                    <div id="phone-app-content" style="display: none; height: 100%; width: 100%; flex-direction: column;">
+                        
+                        <!-- Rider Portal Header inside screen -->
+                        <div class="phone-header">
+                        <div class="phone-brand">
+                            <i class="bi bi-bicycle"></i>
+                            <span>NP Waters <span>Rider App</span></span>
+                        </div>
+                        
+                        <!-- Rider profile switcher on-device -->
+                        <div class="phone-profile-select">
+                            <select id="rider-profile-selector" class="phone-select" onchange="updateActiveRiderProfile(this.value)">
+                                <option value="rider-1">Rajesh Sharma (Vaishali)</option>
+                                <option value="rider-2">Amit Verma (Ana Sagar)</option>
+                                <option value="rider-3">Suresh Kumar (Ramganj)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Phone Core Scrollable Body -->
+                    <div class="phone-body">
+                        
+                        <!-- Rider active status badge -->
+                        <div class="rider-profile-card">
+                            <div class="rider-avatar">
+                                <i class="bi bi-person-badge"></i>
+                            </div>
+                            <div class="rider-meta-info">
+                                <h3 id="rider-display-name">Rajesh Sharma</h3>
+                                <span class="rider-status-label online" id="rider-display-status">Active & Idle</span>
+                            </div>
+                        </div>
+
+                        <!-- Active Job Offer Card (Accept/Decline) -->
+                        <div class="rider-card-section" id="rider-offer-container">
+                            <!-- Populated dynamically via JS -->
+                            <div class="phone-empty-state">
+                                <i class="bi bi-bell-slash"></i>
+                                <h4>No Dispatch Offers</h4>
+                                <p>Awaiting admin allocations. Make sure orders are placed as a customer, and assigned in the Admin Console!</p>
+                            </div>
+                        </div>
+
+                        <!-- Active Task Card (Dispatched / Delivered Progress) -->
+                        <div class="rider-card-section" id="rider-task-container" style="display: none;">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+
+                    </div>
+
+                    <!-- Phone Bottom Nav Mock -->
+                    <div class="phone-bottom-nav">
+                        <div class="phone-nav-item active"><i class="bi bi-card-list"></i><span>Jobs</span></div>
+                        <div class="phone-nav-item"><i class="bi bi-wallet2"></i><span>Earnings</span></div>
+                        <div class="phone-nav-item" onclick="riderLogout()" style="color: #ff4d4d;">
+                            <i class="bi bi-box-arrow-right" style="color: #ff4d4d;"></i>
+                            <span style="color: #ff4d4d;">Lock</span>
+                        </div>
+                    </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Google Maps Simulator Modal -->
+    <div class="modal-overlay" id="maps-modal-overlay">
+        <div class="checkout-modal" style="max-width: 480px; padding: 20px; background: #070B19; border-radius: 16px; border: 1px solid var(--border-glass);">
+            <div class="modal-header">
+                <h3><i class="bi bi-map-fill"></i> Google Maps Navigation (Ajmer Core)</h3>
+                <button class="modal-close-btn" onclick="closeRiderMapsModal()"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body" style="padding: 15px 0 0 0; text-align: center;">
+                <div style="background: rgba(255,255,255,0.05); border-radius: 12px; height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; border: 1px solid var(--border-glass);">
+                    <!-- Mock SVG/CSS Map Grid -->
+                    <div style="position: absolute; inset: 0; opacity: 0.15; background: radial-gradient(var(--primary) 1px, transparent 0), radial-gradient(var(--alkaline) 1px, transparent 0); background-size: 20px 20px; background-position: 0 0, 10px 10px;"></div>
+                    <!-- Map Route Draw -->
+                    <svg width="350" height="200" style="z-index: 1;">
+                        <path d="M 50 150 Q 150 120 200 80 T 300 50" fill="none" stroke="var(--primary)" stroke-width="4" stroke-dasharray="8 4" class="animate-dash" />
+                        <circle cx="50" cy="150" r="8" fill="var(--alkaline)" />
+                        <text x="50" y="175" fill="var(--alkaline)" font-size="10" font-weight="700" text-anchor="middle">NP Waters Branch</text>
+                        <circle cx="300" cy="50" r="8" fill="#ff4d4d" />
+                        <text x="300" y="35" fill="#ff4d4d" font-size="10" font-weight="700" text-anchor="middle">Customer Doorstep</text>
+                    </svg>
+                    <div style="position: absolute; bottom: 10px; left: 10px; background: rgba(0,0,0,0.8); padding: 5px 10px; border-radius: 6px; font-size: 11px; z-index: 2; color: #fff;">
+                        Estimated Route: <span style="color: var(--primary); font-weight:700;" id="maps-time-estimate">12 mins</span>
+                    </div>
+                </div>
+                <div style="text-align: left; margin-top: 15px; padding: 10px; background: rgba(255, 255, 255, 0.02); border-radius: 8px; border: 1px solid var(--border-glass);">
+                    <h5 style="color: var(--primary); font-size: 13px; margin-bottom: 5px;"><i class="bi bi-compass"></i> Turn-by-Turn Navigation</h5>
+                    <p style="font-size: 12px; color: var(--text-silver); margin: 0;" id="maps-instruction-label">Start from Vaishali Nagar Core HQ. Turn left onto Ana Sagar Link Road, and proceed towards Shastri Nagar.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Now Modal -->
+    <div class="modal-overlay" id="call-modal-overlay">
+        <div class="checkout-modal" style="max-width: 400px; text-align: center; padding: 25px; border-radius: 16px; background: rgba(10, 15, 30, 0.95); backdrop-filter: blur(10px); border: 1px solid var(--border-glass);">
+            <div class="modal-header" style="border-bottom: none; padding-bottom: 0;">
+                <h3 style="width: 100%; color: var(--primary); font-size: 20px;"><i class="bi bi-telephone-outbound"></i> Contact Hotline</h3>
+                <button class="modal-close-btn" onclick="closeCallPopup()"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body" style="padding-top: 15px;">
+                <div class="success-icon-wrapper" style="background: rgba(0, 242, 254, 0.1); color: var(--primary); margin: 0 auto 20px; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px;">
+                    <i class="bi bi-telephone-fill"></i>
+                </div>
+                <h2 style="font-size: 26px; font-weight: 800; color: var(--text-white); margin-bottom: 8px;" id="call-number-label">+91 78208 09988</h2>
+                <p style="color: var(--text-silver); font-size: 14px; margin-bottom: 20px; line-height: 1.5;" id="call-desc-label">
+                    NP Waters Ajmer branch is the leading supplier of pure mineral water, alkaline water bottles, and 20L jars for daily supplies in offices and banks.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="tel:+917820809988" id="direct-call-btn" class="btn-primary" style="justify-content: center; background: linear-gradient(135deg, var(--primary) 0%, var(--alkaline) 100%); width: 100%; text-decoration: none;">
+                        <i class="bi bi-phone"></i> Call Directly
+                    </a>
+                    <button class="btn-outline" onclick="closeCallPopup()" style="width: 100%;">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Access Portal Modal -->
+    <div class="modal-overlay" id="staff-portal-modal">
+        <div class="checkout-modal" style="max-width: 450px; padding: 30px; border-radius: 20px; background: rgba(10, 15, 30, 0.95); backdrop-filter: blur(20px); border: 1px solid var(--border-glass);">
+            <div class="modal-header" style="border-bottom: none; padding-bottom: 0;">
+                <h3 style="width: 100%; color: var(--primary); font-size: 22px; text-align: center;"><i class="bi bi-shield-lock-fill text-warning"></i> NP Waters Staff Access</h3>
+                <button class="modal-close-btn" onclick="closeStaffPortalModal()"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="modal-body" style="padding-top: 20px; text-align: center;">
+                <p style="color: var(--text-silver); font-size: 14px; margin-bottom: 25px; line-height: 1.5;">
+                    Please select the internal department portal you wish to access. Secure credentials will be required on the next step.
+                </p>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <button class="btn-primary" onclick="accessStaffPortal('admin')" style="justify-content: flex-start; gap: 15px; padding: 18px 20px; background: linear-gradient(135deg, rgba(255, 183, 3, 0.1) 0%, rgba(251, 133, 0, 0.1) 100%); border: 1px solid rgba(255, 183, 3, 0.3); border-radius: 12px; cursor: pointer; text-align: left; width: 100%; text-transform: none; display: flex; align-items: center; box-shadow: none;">
+                        <div style="background: rgba(255, 183, 3, 0.2); color: #ffb703; width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">
+                            <i class="bi bi-gear-fill"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--text-white); font-size: 15px; font-weight: 700; margin-bottom: 3px; border: none; padding: 0;">HQ Admin Dashboard</h4>
+                            <p style="color: var(--text-silver); font-size: 12px; font-weight: 400; line-height: 1.3;">Product CRUD, rider settings, revenue & consumption logs.</p>
+                        </div>
+                    </button>
+                    
+                    <button class="btn-primary" onclick="accessStaffPortal('rider')" style="justify-content: flex-start; gap: 15px; padding: 18px 20px; background: linear-gradient(135deg, rgba(37, 211, 102, 0.1) 0%, rgba(18, 140, 126, 0.1) 100%); border: 1px solid rgba(37, 211, 102, 0.3); border-radius: 12px; cursor: pointer; text-align: left; width: 100%; text-transform: none; display: flex; align-items: center; box-shadow: none;">
+                        <div style="background: rgba(37, 211, 102, 0.2); color: #25d366; width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">
+                            <i class="bi bi-bicycle"></i>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--text-white); font-size: 15px; font-weight: 700; margin-bottom: 3px; border: none; padding: 0;">Rider Delivery Fleet</h4>
+                            <p style="color: var(--text-silver); font-size: 12px; font-weight: 400; line-height: 1.3;">View order dispatches, client mapping, and accept orders.</p>
+                        </div>
+                    </button>
+                    
+                    <button class="btn-outline" onclick="closeStaffPortalModal()" style="width: 100%; justify-content: center; margin-top: 10px; padding: 12px; border-radius: 10px;">Cancel Access</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Javascript Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
